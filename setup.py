@@ -34,7 +34,15 @@ setup(
         "pycbc.waveform.fd": [
             "wferrors = wferrors:amplitude_phase_modification_fd",
             "wferrors_2p = wferrors:amplitude_phase_modification_both_polarization_fd",
-        ]
+        ],
+        "pycbc.waveform.td": [
+            "wferrors = wferrors:amplitude_phase_modification_td",
+            "wferrors_2p = wferrors:amplitude_phase_modification_td",
+        ],
+        "pycbc.waveform.length": [
+            "wferrors = wferrors:baseline_length_in_time",
+            "wferrors_2p = wferrors:baseline_length_in_time",
+        ],
     },
     classifiers=[
         'Programming Language :: Python',

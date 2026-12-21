@@ -289,6 +289,38 @@ def amplitude_phase_modification_both_polarization_fd(**kwds):
 
 
 
+# ================================================================
+# Time domain, via PyCBC's conversion of the frequency domain waveform
+# ================================================================
+def amplitude_phase_modification_td(**kwds):
+    """
+    PyCBC time domain entry point for ``wferrors`` and ``wferrors_2p``.
+
+    The modification is defined in frequency domain, so we generate the
+    modified frequency domain waveform and let PyCBC transform it (with
+    padding and a taper below ``f_lower``). PyCBC generates from a lower
+    ``f_lower`` for that, hence ``f_lower_wferror`` should be given
+    explicitly; otherwise the nodes move with it.
+    """
+    return waveform.get_td_waveform_from_fd(**kwds)
+
+
+def baseline_length_in_time(**kwds):
+    """
+    Duration of the baseline waveform, which PyCBC needs for the padding
+    in ``get_td_waveform_from_fd``.
+    """
+    params = dict(kwds, approximant=kwds["baseline_approximant"])
+    duration = waveform.get_waveform_filter_length_in_time(**params)
+    if duration is None:
+        # PyCBC has no estimate for some approximants (e.g. IMRPhenomXAS);
+        # IMRPhenomD is close enough for padding
+        params["approximant"] = "IMRPhenomD"
+        duration = waveform.get_waveform_filter_length_in_time(**params)
+    return duration
+
+
+
 #------------------------------------------
 # This is a hack for NRSur model support
 #-----------------------------------------
