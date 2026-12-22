@@ -444,6 +444,9 @@ def get_fd_waveform_from_td(params):
     # ------------------------------------------------------------------
     hp_fd = hp_td.to_frequencyseries().cyclic_time_shift(hp_td.start_time)
     hc_fd = hc_td.to_frequencyseries().cyclic_time_shift(hc_td.start_time)
+    # LAL's epoch for frequency domain waveforms, which PyCBC's conversion to
+    # time domain relies on (an epoch of 0 puts the merger at 1 / delta_f)
+    hp_fd.start_time = hc_fd.start_time = -1.0 / base_params["delta_f"]
 
     # Enforce lower frequency cutoff
     mask = hp_fd.sample_frequencies < base_params["f_lower"]
